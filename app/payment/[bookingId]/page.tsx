@@ -228,7 +228,7 @@ export default function PaymentPage({ params }: { params: { bookingId: string } 
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-ultra-thin">
+              <div className="pt-6 mt-6">
                 <div className="glass rounded-2xl p-6 mb-6">
                   <div className="flex justify-between items-center">
                     <span className="text-xl font-bold">Сумма к оплате:</span>

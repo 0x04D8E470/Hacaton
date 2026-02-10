@@ -33,7 +33,7 @@ function ThankYouContent() {
                   <p className="text-sm text-secondary mb-2">
                     Номер бронирования:
                   </p>
-                  <p className="text-3xl font-bold text-primary glow-emerald">
+                  <p className="text-3xl font-bold text-primary">
                     {bookingId.slice(0, 8).toUpperCase()}
                   </p>
                 </div>

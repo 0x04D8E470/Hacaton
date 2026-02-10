@@ -170,7 +170,7 @@ export function BookingForm({ slot, onBack, onSubmit }: BookingFormProps) {
                 <p className="text-sm text-destructive mt-2">{errors.tickets.adult.message}</p>
               )}
 
-              <div className="pt-6 mt-6 border-t border-ultra-thin">
+              <div className="pt-6 mt-6">
                 <div className="p-6 glass rounded-2xl mb-6">
                   <div className="flex justify-between items-center">
                     <span className="text-xl font-semibold">Итого:</span>
@@ -243,7 +243,7 @@ export function BookingForm({ slot, onBack, onSubmit }: BookingFormProps) {
                 )}
               </div>
 
-              <div className="pt-6 mt-6 border-t border-ultra-thin flex gap-4">
+              <div className="pt-6 mt-6 flex gap-4">
                 <Button type="button" variant="outline" onClick={() => setStep(1)} className="flex-1" size="lg">
                   Назад
                 </Button>
@@ -287,7 +287,7 @@ export function BookingForm({ slot, onBack, onSubmit }: BookingFormProps) {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-ultra-thin space-y-3">
+                <div className="pt-4 space-y-3">
                   {tickets.adult > 0 && (
                     <div className="flex justify-between items-center">
                       <span className="text-secondary">Взрослых билетов: {tickets.adult}</span>
@@ -308,7 +308,7 @@ export function BookingForm({ slot, onBack, onSubmit }: BookingFormProps) {
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-ultra-thin flex justify-between items-center">
+                <div className="pt-4 flex justify-between items-center">
                   <span className="font-bold text-xl">Итого к оплате:</span>
                   <span className="font-bold text-3xl text-primary">
                     {formatPrice(totalAmount)}
@@ -366,7 +366,7 @@ export function BookingForm({ slot, onBack, onSubmit }: BookingFormProps) {
               </div>
 
               {/* Buttons */}
-              <div className="pt-6 mt-6 border-t border-ultra-thin flex gap-4">
+              <div className="pt-6 mt-6 flex gap-4">
                 <Button type="button" variant="outline" onClick={() => setStep(2)} className="flex-1" size="lg">
                   Назад
                 </Button>

@@ -191,7 +191,7 @@ class AmoCRMClient {
           custom_fields_values: this.buildCustomFields(customFields),
         },
       ]
-
+      console.log(dealData);
       const response = await this.makeRequest(`${this.baseUrl}/leads`, 'POST', dealData)
 
       const dealId = response._embedded.leads[0].id
@@ -303,31 +303,79 @@ class AmoCRMClient {
   /**
    * Выполнение запроса к API AmoCRM
    */
-  private async makeRequest(url: string, method: string, data?: any): Promise<any> {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${this.config.accessToken}`,
-    }
+  /**
+ * Выполнение запроса к API AmoCRM
+ */
+private async makeRequest(url: string, method: string, data?: any): Promise<any> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${this.config.accessToken}`,
+  }
 
-    const options: RequestInit = {
-      method,
-      headers,
-    }
+  const options: RequestInit = {
+    method,
+    headers,
+  }
 
-    if (data) {
-      options.body = JSON.stringify(data)
-    }
+  if (data) {
+    options.body = JSON.stringify(data)
+  }
 
+  console.log('AmoCRM Request:', {
+    url,
+    method,
+    headers,
+    body: data,
+    hasAccessToken: !!this.config.accessToken,
+    subdomain: this.config.subdomain,
+  })
+
+  try {
     const response = await fetch(url, options)
 
-    if (!response.ok) {
-      const errorText = await response.text()
-      console.error('AmoCRM API error:', response.status, errorText)
-      throw new Error(`AmoCRM API error: ${response.status}`)
+    // Сначала получаем текст для отладки
+    const responseText = await response.text()
+    
+    console.log('AmoCRM Response:', {
+      status: response.status,
+      statusText: response.statusText,
+      url: response.url,
+      headers: Object.fromEntries(response.headers.entries()),
+      bodyPreview: responseText.substring(0, 500),
+    })
+
+    // Если ответ пустой, но статус OK (например, 204 No Content)
+    if (!responseText.trim()) {
+      if (response.ok) {
+        return {}
+      } else {
+        throw new Error(`AmoCRM API error: ${response.status} (Empty response)`)
+      }
     }
 
-    return await response.json()
+    // Пытаемся распарсить JSON
+    let jsonResponse
+    try {
+      jsonResponse = JSON.parse(responseText)
+    } catch (parseError) {
+      console.error('Failed to parse AmoCRM response as JSON:', responseText)
+      throw new Error(`AmoCRM returned invalid JSON: ${responseText.substring(0, 200)}...`)
+    }
+
+    if (!response.ok) {
+      console.error('AmoCRM API error details:', jsonResponse)
+      throw new Error(`AmoCRM API error: ${response.status} - ${JSON.stringify(jsonResponse)}`)
+    }
+
+    return jsonResponse
+  } catch (error) {
+    console.error('AmoCRM request failed:', error)
+    if (error instanceof Error) {
+      throw new Error(`AmoCRM request failed: ${error.message}`)
+    }
+    throw error
   }
+}
 }
 
 // Экспортируем singleton
